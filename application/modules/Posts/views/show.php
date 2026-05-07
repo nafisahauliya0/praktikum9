@@ -1,4 +1,4 @@
-<?php $this->load->view('posts/header'); ?>
+<?php $this->load->view('header'); ?>
 
 <a href="<?php echo base_url('posts'); ?>" class="back-link btn btn-info">← Back to List</a>
 
@@ -24,9 +24,9 @@
                 <strong>Created:</strong> <?php echo date('F d, Y H:i', strtotime($post->created_at)); ?>
             </p>
         <?php endif; ?>
-        <?php if(isset($post->update_at) && $post->update_at != $post->created_at): ?>
+        <?php if(isset($post->updated_at) && $post->updated_at != $post->created_at): ?>
             <p style="color: #666; font-size: 14px;">
-                <strong>Updated:</strong> <?php echo date('F d, Y H:i', strtotime($post->update_at)); ?>
+                <strong>Updated:</strong> <?php echo date('F d, Y H:i', strtotime($post->updated_at)); ?>
             </p>
         <?php endif; ?>
     </div>
@@ -47,4 +47,4 @@
     </div>
 </div>
 
-<?php $this->load->view('posts/footer'); ?>
+<?php $this->load->view('footer'); ?>

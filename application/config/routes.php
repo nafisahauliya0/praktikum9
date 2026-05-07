@@ -52,3 +52,16 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $route['default_controller'] = 'posts';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
+
+// Crudjs Module Route
+$route['crudjs'] = 'Crudjs/Crudjs';
+$route['crudjs/(:any)'] = 'Crudjs/Crudjs/$1';
+
+// API Module Routes
+$route['api/auth/register'] = 'Api/Auth/register';
+$route['api/auth/login']    = 'Api/Auth/login';
+$route['api/auth/logout']   = 'Api/Auth/logout';
+$route['api/auth/me']       = 'Api/Auth/me';
+
+$route['api/post']          = 'Api/Post/index';
+$route['api/post/(:num)']   = 'Api/Post/index/$1';

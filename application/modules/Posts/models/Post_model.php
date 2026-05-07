@@ -9,7 +9,6 @@ class Post_model extends CI_Model {
     {
         parent::__construct();
         $this->load->database();
-        $this->load->helper('url');
     }
 
     /**
@@ -23,7 +22,7 @@ class Post_model extends CI_Model {
         // Add image_url to each post
         foreach ($posts as $post) {
             if (!empty($post->image)) {
-                $post->image_url = base_url('uploads/Posts/' . $post->image);
+                $post->image_url = 'http://localhost/ci3_project/uploads/posts/' . $post->image;
             } else {
                 $post->image_url = null;
             }
@@ -41,7 +40,7 @@ class Post_model extends CI_Model {
         $post = $query->row();
         
         if ($post && !empty($post->image)) {
-            $post->image_url = base_url('uploads/Posts/' . $post->image);
+            $post->image_url = 'http://localhost/ci3_project/uploads/posts/' . $post->image;
         } else if ($post) {
             $post->image_url = null;
         }

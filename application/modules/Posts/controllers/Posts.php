@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-class Posts extends CI_Controller {
+class Posts extends MX_Controller {
 
     public function __construct()
     {
@@ -19,7 +19,7 @@ class Posts extends CI_Controller {
         $data['posts'] = $this->Post_model->get_all();
         $data['title'] = 'All Posts';
         
-        $this->load->view('posts/index', $data);
+        $this->load->view('index', $data);
     }
 
     /**
@@ -28,7 +28,7 @@ class Posts extends CI_Controller {
     public function create()
     {
         $data['title'] = 'Create New Post';
-        $this->load->view('posts/create', $data);
+        $this->load->view('create', $data);
     }
 
     /**
@@ -52,7 +52,7 @@ class Posts extends CI_Controller {
             'author' => $this->input->post('author'),
             'article' => $this->input->post('article'),
             'created_at' => date('Y-m-d H:i:s'),
-            'update_at' => date('Y-m-d H:i:s')
+            'updated_at' => date('Y-m-d H:i:s')
         );
 
         // Handle image upload
@@ -60,7 +60,7 @@ class Posts extends CI_Controller {
             $upload_result = $this->_upload_image();
             
             if ($upload_result['status']) {
-                $data['image'] = $upload_result['file_name'];
+                $data['image'] = 'posts/' . $upload_result['file_name'];
             } else {
                 $this->session->set_flashdata('error', $upload_result['error']);
                 redirect('posts/create');
@@ -94,7 +94,7 @@ class Posts extends CI_Controller {
         $data['post'] = $post;
         $data['title'] = $post->title;
         
-        $this->load->view('posts/show', $data);
+        $this->load->view('show', $data);
     }
 
     /**
@@ -112,7 +112,7 @@ class Posts extends CI_Controller {
         $data['post'] = $post;
         $data['title'] = 'Edit Post';
         
-        $this->load->view('posts/edit', $data);
+        $this->load->view('edit', $data);
     }
 
     /**
@@ -136,7 +136,7 @@ class Posts extends CI_Controller {
         }
 
         $data = array(
-            'update_at' => date('Y-m-d H:i:s')
+            'updated_at' => date('Y-m-d H:i:s')
         );
 
         // Only update fields that are provided
@@ -155,7 +155,7 @@ class Posts extends CI_Controller {
             // Delete old image
             $old_post = $this->Post_model->get_by_id($id);
             if ($old_post->image) {
-                $old_image_path = './uploads/Posts/' . $old_post->image;
+                $old_image_path = './uploads/' . $old_post->image;
                 if (file_exists($old_image_path)) {
                     unlink($old_image_path);
                 }
@@ -165,7 +165,7 @@ class Posts extends CI_Controller {
             $upload_result = $this->_upload_image();
             
             if ($upload_result['status']) {
-                $data['image'] = $upload_result['file_name'];
+                $data['image'] = 'posts/' . $upload_result['file_name'];
             } else {
                 $this->session->set_flashdata('error', $upload_result['error']);
                 redirect('posts/edit/' . $id);
@@ -199,7 +199,7 @@ class Posts extends CI_Controller {
 
         // Delete image if exists
         if ($post->image) {
-            $image_path = './uploads/Posts/' . $post->image;
+            $image_path = './uploads/' . $post->image;
             if (file_exists($image_path)) {
                 unlink($image_path);
             }
@@ -221,7 +221,7 @@ class Posts extends CI_Controller {
      */
     private function _upload_image()
     {
-        $upload_path = './uploads/Posts/';
+        $upload_path = './uploads/posts/';
         
         // Create directory if not exists
         if (!is_dir($upload_path)) {

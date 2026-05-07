@@ -1,4 +1,4 @@
-<?php $this->load->view('posts/header'); ?>
+<?php $this->load->view('header'); ?>
 
 <div class="card">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
@@ -58,4 +58,4 @@
     <?php endif; ?>
 </div>
 
-<?php $this->load->view('posts/footer'); ?>
+<?php $this->load->view('footer'); ?>

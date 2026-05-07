@@ -1,4 +1,4 @@
-<?php $this->load->view('posts/header'); ?>
+<?php $this->load->view('header'); ?>
 
 <a href="<?php echo base_url('posts'); ?>" class="back-link btn btn-info">← Back to List</a>
 
@@ -61,4 +61,4 @@
     <?php echo form_close(); ?>
 </div>
 
-<?php $this->load->view('posts/footer'); ?>
+<?php $this->load->view('footer'); ?>
